@@ -1,0 +1,660 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={The Binding Number of K5-Free Graphs},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Sharp binding number bound for K5-free graphs, resolving Brandt's conjecture at k = 5},
+  pdfkeywords={binding number, clique-free graphs, Brandt conjecture, independence number, cross-complete pairs}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Binding number of $K_5$-free graphs]{The Binding Number of $K_5$-Free Graphs}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{31 December 2026}
+\subjclass[2020]{05C35, 05C69}
+\keywords{binding number; clique-free graphs; Brandt conjecture; independence number; cross-complete pairs}
+
+\begin{document}
+
+\begin{abstract}
+We prove that every finite nonempty simple $K_5$-free graph $G$ satisfies $\operatorname{bind}(G)\le 3$, with equality attained by balanced complete $4$-partite graphs and joins of two copies of any Andr\'asfai graph $A_j$ ($j\ge 2$). More generally, for every nonnegative real vertex weighting of $G$ there exist nonempty (possibly overlapping) vertex sets $X,Y$ with no edge between them such that $3|X|+|Y|\ge |V(G)|$. Equivalently, every finite nonempty graph $H$ with independence number $\alpha(H)\le 4$ satisfies $M_3(H)\ge |V(H)|$. This resolves the sole remaining case $k=5$ of Brandt's conjecture on the binding number of $K_k$-free graphs, completing the classification across all $k\ge 3$: the bound $\operatorname{bind}(G)\le k-2$ holds sharply for $k=3$ and all $k\ge 5$, and fails for $k=4$.
+
+The proof first establishes the sharp weighted $K_4$-free bound $3|X|+|Y|\ge \frac{4}{3}|V(G)|$ (equivalently, $M_3(H)\ge \frac{4}{3}|V(H)|$ when $\alpha(H)\le 3$) via a maximum-list lemma for triangle-free graphs, two finite exact rational dual exclusions (for an induced $\overline{C_7}$ and a red triangle with respect to a maximum independent set $Q$), and an analysis of the resulting triangle-free red graph. For $K_5$-free graphs, private-set and replacement arguments show that the red graph outside $Q$ is $K_4$-free, yielding a large nonbipartite triangle-free set $S$ complete to $Q$. A five-cycle gap lemma then forbids red edges meeting partial vertices and triangles among partial vertices, allowing a single-vertex weighted collapse of $Q$ and the partial vertices into a $K_4$-free graph to which the rank-three bound applies directly.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+All graphs in this paper are finite and simple. A graph $G$ is nonempty if $V(G)\ne\varnothing$. For a vertex set $D\subseteq V(G)$, write $N(D)=\bigcup_{x\in D}N(x)$ for the union of open neighbourhoods (which may intersect $D$) and $C(D)=\bigcap_{x\in D}N(x)$ for their intersection. A vertex \emph{misses} itself and all vertices not adjacent to it. Following Woodall~\cite{Woodall1973}, the \emph{binding number} of a nonempty graph $G$ is
+\[
+  \operatorname{bind}(G)
+  = \min\left\{\frac{\#N(X)}{\#X} : \varnothing\ne X\subseteq V(G),\ N(X)\ne V(G)\right\},
+\]
+which is well defined since every singleton satisfies $v\notin N(v)$.
+
+Brandt~\cite{Brandt2001} (see also Goddard~\cite{Goddard2018}) conjectured that for all sufficiently large integers $k$, every nonempty $K_k$-free graph $G$ satisfies $\operatorname{bind}(G)\le k-2$, which is attained by balanced complete $(k-1)$-partite graphs. Kane and Mohanty~\cite{KaneMohanty1981} proved $\operatorname{bind}(G)<k-4/3$ for $k\ge 3$. Woodall~\cite{Woodall1973} asked whether $\operatorname{bind}(G)\ge 3/2$ forces a triangle; Shi~\cite{Shi1985} answered affirmatively, establishing the sharp bound for $k=3$. Lyle and Goddard~\cite{LyleGoddard2009} showed that the bound fails at $k=4$ by constructing $K_4$-free graphs whose binding numbers approach $(3+\sqrt{33})/4\approx 2.1861>2$, and proved $\operatorname{bind}(G)<k-3/2-1/(4k-6)$ for $k\ge 5$ (giving $\operatorname{bind}(G)<24/7$ at $k=5$). Recently, Lin and Yang~\cite{LinYang2026} resolved the conjecture for every $k\ge 6$, leaving $k=5$ as the unique open value of $k$. Table~\ref{tab:status} summarizes the complete picture.
+
+\begin{table}[ht]
+\centering
+\caption{Sharp upper bounds on $\operatorname{bind}(G)$ for nonempty $K_k$-free graphs.}\label{tab:status}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$k$ & Status of $\operatorname{bind}(G)\le k-2$ & Exact bound or lower bound & Reference \\
+\midrule
+$3$ & True (sharp) & $\operatorname{bind}(G)\le 3/2$ & Shi~\cite{Shi1985} \\
+$4$ & False & $\sup\operatorname{bind}(G)\ge (3+\sqrt{33})/4>2$ & Lyle and Goddard~\cite{LyleGoddard2009} \\
+$5$ & True (sharp) & $\operatorname{bind}(G)\le 3$ & Theorem~\ref{thm:main} \\
+$\ge 6$ & True (sharp) & $\operatorname{bind}(G)\le k-2$ & Lin and Yang~\cite{LinYang2026} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We work in the weighted cross-pair formulation of~\cite{LinYang2026}. Given a vertex weighting $w:V(G)\to\mathbb{R}_{\ge 0}$, write $|D|=\sum_{v\in D}w(v)$. Call an ordered pair $(X,Y)$ of nonempty subsets of $V(G)$ \emph{eligible} if there is no edge of $G$ with one endpoint in $X$ and the other in $Y$; the sets $X$ and $Y$ may overlap (in which case $X\cap Y$ is independent). In the complement $H=\overline{G}$, eligibility is cross-completeness for distinct vertices, and for $c\ge 1$ one defines $M_c(H)=\max\{c\#X+\#Y : (X,Y)\text{ eligible in }G\}$ (with $M_c(\varnothing)=0$). By taking $Y=V(G)\setminus N(X)$ for any admissible $X$, a nonempty graph $G$ satisfies $\operatorname{bind}(G)>3$ if and only if $3\#X+\#Y<\#V(G)$ for every eligible pair $(X,Y)$, equivalently $M_3(\overline{G})<\#V(G)$~\cite[Lemma~2.1]{LinYang2026}.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite nonempty simple $K_5$-free graph with nonnegative real vertex weights. Then there exists an eligible pair $(X,Y)$ in $G$ such that
+\[
+  3|X|+|Y|\ge |V(G)|.
+\]
+In particular, every finite nonempty simple $K_5$-free graph satisfies $\operatorname{bind}(G)\le 3$, and every finite nonempty graph $H$ with $\alpha(H)\le 4$ satisfies $M_3(H)\ge \#V(H)$. The bound $3$ is attained by every balanced complete $4$-partite graph $K_{m,m,m,m}$ ($m\ge 1$) and by every join $A_j\vee A_j$ ($j\ge 2$) of two copies of the Andr\'asfai graph $A_j$.
+\end{theorem}
+
+Here $A_j$ denotes the triangle-free circulant on $\mathbb{Z}/(3j-1)\mathbb{Z}$ whose edge differences lie in $\{j,j+1,\ldots,2j-1\}$. For sharpness, any nonempty vertex set meeting two distinct parts of $K_{m,m,m,m}$ has neighbourhood $V(G)$, while any nonempty set inside one part has $3m$ neighbours, giving ratio at least $3$ with equality for a full part. The sharpness of $A_j\vee A_j$ ($j\ge 2$) is verified in Remark~\ref{rem:sharp-and-check}.
+
+A key ingredient, proved independently in Appendix~\ref{app:rank3}, is the following sharp weighted bound for $K_4$-free graphs.
+
+\begin{theorem}\label{thm:rank3}
+Let $G$ be a finite nonempty simple $K_4$-free graph with nonnegative real vertex weights. Then there exists an eligible pair $(X,Y)$ in $G$ such that
+\[
+  3|X|+|Y|\ge \frac{4}{3}|V(G)|.
+\]
+In particular, every finite nonempty graph $H$ with $\alpha(H)\le 3$ satisfies $M_3(H)\ge \frac{4}{3}\#V(H)$.
+\end{theorem}
+
+We also use the weighted form of the Robertshaw--Woodall triangle-free inequality~\cite{RobertshawWoodall2000}: every finite nonempty simple triangle-free graph with nonnegative real vertex weights has an eligible pair with $3|X|+|Y|\ge 2|V(G)|$ (proved from scratch via a maximum-list lemma in Appendix~\ref{sec:rw}).
+
+The proof of Theorem~\ref{thm:main} proceeds as follows. After discarding zero-weight vertices, normalizing total weight to $12$, and saturating to a maximal $K_5$-free graph (Section~\ref{sec:setup}), we fix a maximum-weight independent set $Q$ and colour an edge in $O=V\setminus Q$ \emph{red} if its endpoints share a neighbour in $Q$ and \emph{blue} otherwise. Using private sets of exterior $4$-cliques (following~\cite{LinYang2026}), we exclude three or four bad indices and deduce by replacement that the red graph $R$ is $K_4$-free (Section~\ref{sec:redk4}). Choosing an exterior vertex of minimum weight in $Q$ yields a large nonbipartite triangle-free set $S\subseteq O$ complete to $Q$ (Section~\ref{sec:tfset}). A five-cycle edge-gap lemma in triangle-free graphs (Section~\ref{sec:gaplemma}) then proves that no red edge outside $S\cup Q$ meets a partial vertex and that the partial vertices form a triangle-free set (Section~\ref{sec:outside}). Finally, replacing $Q$ and the partial vertices by a single weighted vertex adjacent precisely to $S$ produces a $K_4$-free graph of weight $9$; applying Theorem~\ref{thm:rank3} forces a triangle-free set in $G$ of weight at least $6$, contradicting the Robertshaw--Woodall bound (Section~\ref{sec:collapse}).
+
+\section{Normalization and basic consequences}\label{sec:setup}
+
+If all vertex weights in $G$ vanish, taking $X=Y=\{v\}$ for any $v\in V(G)$ gives $3|X|+|Y|=0=|V(G)|$. Otherwise discard all zero-weight vertices (an eligible pair on the support remains eligible in $G$ with the same weights) and scale the positive weights so that $|V(G)|=12$. Suppose towards a contradiction that no eligible pair has score at least $12$. Add edges to $G$ greedily until it is maximal subject to being $K_5$-free. Every pair eligible in the enlarged graph was eligible before, so still
+\begin{equation}\label{eq:contra}
+  3|X|+|Y|<12
+  \qquad\text{for every eligible pair }(X,Y)\text{ in }G.
+\end{equation}
+
+For any vertex $v\in V(G)$, applying~\eqref{eq:contra} to $X=V(G)\setminus N(v)$ and $Y=\{v\}$ yields $3|V(G)\setminus N(v)|+w(v)<12$, so $v$ misses weight strictly less than $4$ and has weighted degree $d(v)=|N(v)|>8$. Fix a maximum-weight independent set $Q\subseteq V(G)$ and set $a=|Q|$ and $O=V(G)\setminus Q$. Applying~\eqref{eq:contra} to $(Q,Q)$ gives $a<3$.
+
+Applying the weighted triangle-free bound (Lemma~\ref{lem:tf-bound}) and Theorem~\ref{thm:rank3} to induced subgraphs, any eligible pair inside a subset remains eligible in $G$, so~\eqref{eq:contra} implies that
+\begin{equation}\label{eq:ind-caps}
+  |T|<6 \text{ for every triangle-free } T\subseteq V(G),
+  \qquad
+  |K|<9 \text{ for every } K_4\text{-free } K\subseteq V(G).
+\end{equation}
+In particular, since $|O|=12-a>9$, the induced subgraph $G[O]$ contains a $K_4$. Moreover, for any edge $uv\in E(G)$, the common neighbourhood $C(\{u,v\})$ is triangle-free (by $K_5$-freeness), so inclusion--exclusion with $d(u),d(v)>8$ yields
+\begin{equation}\label{eq:edge-cap}
+  6>|C(\{u,v\})|>4+|V(G)\setminus(N(u)\cup N(v))|.
+\end{equation}
+In particular, the two endpoints of any edge miss weight strictly less than $2$ in common.
+
+For each $x\in O$, write $Z_x=N(x)\cap Q$ and $t_x=|Z_x|$. Maximality of $Q$ guarantees $t_x>0$. Colour an edge $uv$ of $G[O]$ \emph{red} if $Z_u\cap Z_v\ne\varnothing$, and \emph{blue} otherwise. Let $R$ denote the red spanning subgraph on $O$.
+
+\section{Excluding red four-cliques}\label{sec:redk4}
+
+Call a $4$-clique in $G$ \emph{exterior} if it is contained in $O$. Fix an exterior $4$-clique $\{v_1,v_2,v_3,v_4\}$. Define the \emph{support} of a vertex $w\in V(G)$ to be the set of indices $i\in\{1,2,3,4\}$ such that $w\notin N(v_i)$; by $K_5$-freeness every vertex has nonempty support. Let $P_i$ be the private set of vertices with support $\{i\}$, and let $E_{ij}$ be the set of vertices with support $\{i,j\}$ ($i\ne j$). Each $P_i$ is the common neighbourhood of a triangle and hence independent. Set $p_i=|P_i|$ and $q_i=|Q\cap P_i|$. Counting missed incidences on $\{v_1,v_2,v_3,v_4\}$ gives
+\[
+  16 > \sum_{i=1}^4 |V(G)\setminus N(v_i)|
+  \ge \sum_{i=1}^4 p_i + 2\left(12-\sum_{i=1}^4 p_i\right)
+  = 24 - \sum_{i=1}^4 p_i,
+\]
+whence
+\begin{equation}\label{eq:sum-pi}
+  \sum_{i=1}^4 p_i > 8 \qquad\text{and}\qquad a > 2.
+\end{equation}
+Call an index $i$ \emph{bad} if $q_i>0$, and \emph{good} otherwise. For each bad index $i$, fix a witness $z_i\in Q\cap P_i$. Note that $z_i$ sees $\{v_j:j\ne i\}$ and misses $v_i$ and all of $Q$.
+
+\subsection{A forced independent set}\label{subsec:uijk}
+
+\begin{lemma}\label{lem:uijk}
+For any three distinct bad indices $i,j,k$, the set
+\[
+  U_{ij;k} = C(\{v_k,z_i,z_j\}) \cap (N(v_i)\cup N(v_j))
+\]
+is independent in $G$.
+\end{lemma}
+
+\begin{proof}
+Let $l$ be the fourth index in $\{1,2,3,4\}$. The subset $U_{ij;k}\cap N(v_i)$ lies in $C(\{v_i,v_k,z_j\})$, which is independent because $\{v_i,v_k,z_j\}$ is a triangle; similarly $U_{ij;k}\cap N(v_j)\subseteq C(\{v_j,v_k,z_i\})$ is independent. Moreover, $v_l$ belongs to both common neighbourhoods, so $v_l$ misses every vertex of $U_{ij;k}$.
+
+Suppose for a contradiction that $xy$ is an edge inside $U_{ij;k}$. Relabelling if necessary, $x$ sees $v_j$ and misses $v_i$, while $y$ sees $v_i$ and misses $v_j$. Both $x$ and $y$ miss $v_l$. Neither $x$ nor $y$ lies in $\{v_i,v_j,v_l,z_i,z_j\}$, because both see $z_i,z_j$ (hence lie outside $Q$) and miss $v_l$ together with exactly one of $v_i,v_j$. Also $x\ne y$ as $xy\in E(G)$. Thus the seven distinct vertices in cyclic order
+\[
+  (v_i,\, z_i,\, z_j,\, v_j,\, y,\, v_l,\, x)
+\]
+form a set $A$ inducing $\overline{C_7}$: the non-edges are precisely the seven consecutive pairs in this order, and every non-consecutive pair is an edge. Furthermore, $v_k\notin A$ sees all seven vertices of $A$.
+
+Set $T_1=\{v_i,v_j,v_l\}$ and $T_2=\{z_i,x,y\}$, which are disjoint triangles in $A$. Let $Y=C(A)$, let $X$ be the set of vertices seeing at least one triangle in $A$, and let $L=Q\cap C(T_1)$. Then $v_k\in X\cap Y$, no edge joins $X$ and $Y$ by $K_5$-freeness, and $z_k\in L$ (since $z_k\in Q\cap P_k$ sees $T_1$ and misses $z_i,z_j$).
+
+For any vertex $w\in V(G)$, let $h$ be the number of its neighbours in $A$. We claim that
+\begin{equation}\label{eq:anti7-pt}
+  2h \le 8 + 3\mathbf{1}_X + \mathbf{1}_Y + \mathbf{1}_{C(T_1)} + \mathbf{1}_{C(T_2)} - 2\mathbf{1}_L.
+\end{equation}
+If $w\in L$, then $w\in Q$ misses $z_i,z_j$ so $h\le 5$, while $w\in C(T_1)\subseteq X$ gives right-hand side at least $8+3+1-2=10\ge 2h$. If $w\notin L$, the inequality is immediate for $h\le 4$; for $h=5$ any five vertices of $\overline{C_7}$ contain a triangle (the corresponding five vertices of $C_7$ induce disjoint paths and hence contain an independent triple), so $\mathbf{1}_X=1$ gives right-hand side at least $11$; for $h=6$ deleting one vertex leaves at least one of the disjoint triangles $T_1,T_2$, giving right-hand side at least $12$; and for $h=7$ all four positive indicators equal $1$, giving $14$.
+
+Summing~\eqref{eq:anti7-pt} weighted by $w$ yields a left-hand side strictly above $2\cdot 7\cdot 8=112$. On the right-hand side, $3|X|+|Y|<12$ by~\eqref{eq:contra}, $|C(T_2)|\le a$ since $T_2$ is a triangle, and the eligible pair $(Q\cup C(T_1),L)$ gives $3(a+|C(T_1)|-|L|)+|L|<12$, hence $|C(T_1)|-2|L|<4-a-|L|/3<4-a$. Adding gives right-hand side strictly below $96+12+4=112$, a contradiction.
+\end{proof}
+
+\subsection{At most two bad indices}\label{subsec:bad2}
+
+\begin{proposition}\label{prop:at-most-2-bad}
+Every exterior $4$-clique in $G$ has at most two bad indices.
+\end{proposition}
+
+\begin{proof}
+Suppose first that there are exactly three bad indices $i,j,k$. Count weighted incidences between $V(G)$ and the six vertices $\{v_i,v_j,v_k,z_i,z_j,z_k\}$. Since each degree exceeds $8$, the total exceeds $48$. Every vertex in $Q$ misses $z_i,z_j,z_k$ and cannot see all three of $v_i,v_j,v_k$ (as the fourth index is good), so it sees at most $2$ of the six. Every vertex $w\notin Q$ sees at most
+\[
+  4 + \mathbf{1}_{U_{ij;k}}(w) + \mathbf{1}_{C(\{v_i,v_j,z_k\})}(w).
+\]
+Indeed, if $w$ sees five of the six and its unique miss lies in $\{v_i,v_j,z_k\}$, then $w\in U_{ij;k}$; if its unique miss lies in $\{v_k,z_i,z_j\}$, then $w\in C(\{v_i,v_j,z_k\})$; and if it sees all six, it lies in both sets. Both $U_{ij;k}$ (Lemma~\ref{lem:uijk}) and $C(\{v_i,v_j,z_k\})$ (common neighbourhood of a triangle) are independent, so the weighted sum is at most $4\cdot 12 - 2a + a + a = 48$, a contradiction.
+
+Suppose next that all four indices are bad. For each $i\in\{1,2,3,4\}$, define
+\[
+  D_i = P_i \cap \bigcap_{j\ne i} N(z_j),
+  \qquad
+  X_i = P_i \cup \bigcup_{j\ne i} \bigl(E_{ij}\cap N(z_j)\bigr).
+\]
+Both sets contain $v_i$, and $(X_i,D_i)$ is eligible: $P_i$ is independent, and an edge between $d\in D_i$ and $x\in E_{ij}\cap N(z_j)$ would form a $K_5$ with the triangle $\{z_j\}\cup\{v_r:r\notin\{i,j\}\}$ (all five vertices are distinct since $d\in P_i$ misses $v_i$ and sees $z_j$, while $x\in E_{ij}$ misses $v_i,v_j$ and sees $z_j$). Also $(P_i\cup Q,P_i\cap Q)$ is eligible (nonempty since $q_i>0$), so $3|P_i\cup Q|+q_i<12$. Consider the sum
+\begin{equation}\label{eq:four-bad-farkas}
+\begin{aligned}
+  &42(12-6a)
+  + 58\sum_{i=1}^4(24-3d(v_i))
+  + 29\sum_{i=1}^4(24-3d(z_i)) \\
+  &+ 45\sum_{i=1}^4(3|P_i\cup Q|+q_i-12)
+  + 9\sum_{i=1}^4(3|X_i|+|D_i|-12) \\
+  &+ 30\sum_{\substack{1\le i<j\le 4\\ k\notin\{i,j\}}}(|U_{ij;k}|-a).
+\end{aligned}
+\end{equation}
+Every term is nonpositive by~\eqref{eq:contra},~\eqref{eq:sum-pi}, and Lemma~\ref{lem:uijk}, and the first term is strictly negative, so~\eqref{eq:four-bad-farkas} is strictly negative.
+
+On the other hand, write $12=|V(G)|$ and collect the coefficient of each vertex $u\in V(G)$ in~\eqref{eq:four-bad-farkas}. Let $v$ and $w$ be the numbers of neighbours of $u$ among $\{v_1,\ldots,v_4\}$ and $\{z_1,\ldots,z_4\}$, respectively, and let $o$ be the number of indices $i$ such that $u$ sees $z_i$ and misses $v_i$. Set $q=\mathbf{1}_Q(u)$, $P=\mathbf{1}_{v=3}$, $D=\mathbf{1}_{v=w=3}$, $B=\mathbf{1}_{v=2}\cdot o$, and let $U$ count the pairs $(\{i,j\},k)$ (twelve in total) for which $u\in U_{ij;k}$. Note that $\sum_i|P_i\cup Q|=4a+\sum_i(p_i-q_i)$ contributes $12q+3P-2qP$ per unit weight, while $\sum_i|X_i|$ contributes $P+B$ (a vertex in $E_{ij}$ missing $\{i,j\}$ belongs to $X_i$ if it sees $z_j$ and to $X_j$ if it sees $z_i$), and $\sum_i|D_i|$ contributes $D$ (if $v=3$ missing $i$, independence of $P_i$ forces $u$ to miss $z_i$, so $u$ sees all three $z_j$ with $j\ne i$ precisely when $w=3$). Thus one-third of the coefficient of $u$ in~\eqref{eq:four-bad-farkas} equals
+\[
+  c(u) = 174 - 58v - 29w - 24q + 54P - 30qP + 9B + 3D + 10U.
+\]
+We verify $c(u)\ge 0$ in every case (always $v\le 3$ by $K_5$-freeness):
+\begin{itemize}
+  \item If $q=1$, then $w=0$, so $c(u)=150-58v+24P$, which takes values $150,92,34,0$ for $v=0,1,2,3$.
+  \item If $q=0$ and $v=3$ (say missing $m$), then $o=0$ (as $u$ misses $z_m$); membership in $U_{ij;k}$ holds precisely when $u$ sees $z_i,z_j$ and $k$ is the unique index in $\{1,2,3,4\}\setminus\{i,j,m\}$, so $U=\binom{w}{2}$. For $w=0,1,2,3$, $c(u)=54-29w+3\mathbf{1}_{w=3}+10\binom{w}{2}$ takes values $54,25,6,0$.
+  \item If $q=0$ and $v=2$, membership in $U_{ij;k}$ holds precisely when $\{i,j\}$ consists of one seen index and one missed index whose witnesses are both seen and $k$ is the other seen index, so $U=(w-o)o$. Thus $c(u)=58-29w+9o+10(w-o)o=(2-w+o)(29-10o)\ge 0$, since $w-o\le v=2$ and $o\le 4-v=2$.
+  \item If $q=0$ and $v\le 1$, then $c(u)\ge 174-58-4\cdot 29=0$.
+\end{itemize}
+Therefore~\eqref{eq:four-bad-farkas} is nonnegative, a contradiction.
+\end{proof}
+
+\subsection{The red graph is \texorpdfstring{$K_4$}{K4}-free}\label{subsec:omega-r}
+
+\begin{proposition}\label{prop:red-k4-free}
+The red graph $R$ on $O$ is $K_4$-free.
+\end{proposition}
+
+\begin{proof}
+Suppose $R$ contains a $4$-clique, and choose one, $\{v_1,v_2,v_3,v_4\}\subseteq O$, maximizing the number $b$ of bad indices. By Proposition~\ref{prop:at-most-2-bad}, $0\le b\le 2$. Relabel so that the bad indices are $1,\ldots,b$.
+
+If $b\in\{1,2\}$, pick a witness $w_{12}\in Q$ seeing both $v_1$ and $v_2$; it misses $v_3$ and $v_4$ because indices $3,4$ are good. If some vertex $y\in P_3\cup P_4$ sees $w_{12}$ and all bad witnesses $z_1,\ldots,z_b$, replace the clique vertex of its private index (say $v_3$) by $y$. Since $3$ is good, $y\in O$, and $y\notin\{v_1,v_2,v_3,v_4\}$ (it misses $v_3$ and sees $w_{12}$, whereas $v_3$ misses $w_{12}$). Every edge of $K'=\{v_1,v_2,y,v_4\}$ is red: $v_1v_2,v_1v_4,v_2v_4$ were already red, $yv_1$ and $yv_2$ are red via $w_{12}$, and $yv_4$ is red via $z_1$. Moreover, each $z_i$ ($1\le i\le b$) still witnesses $v_i$ as bad in $K'$, and $w_{12}$ witnesses $v_4$ as bad in $K'$, contradicting maximality of $b$.
+
+Hence every vertex of $P_3\cup P_4$ misses at least one of $w_{12},z_1,\ldots,z_b$. Now $w_{12}$ misses all of $Q$ (disjoint from $P_3\cup P_4$), and each $z_i$ misses $P_i\cup Q$ (also disjoint from $P_3\cup P_4$, of weight $a+p_i-q_i$). Summing missed weights gives
+\[
+  p_3+p_4 < (4-a) + \sum_{i=1}^b (4-a-p_i+q_i).
+\]
+For $b=1$, using $q_1\le a$ and $p_2\le a$ gives $\sum_{i=1}^4 p_i < 8-2a+q_1+p_2\le 8$. For $b=2$, using $q_1+q_2\le a$ and $a>2$ gives $\sum_{i=1}^4 p_i < 12-3a+q_1+q_2\le 12-2a<8$. Both contradict~\eqref{eq:sum-pi}.
+
+If $b=0$, choose witnesses $w_{12},w_{34}\in Q$ for the disjoint red edges $v_1v_2$ and $v_3v_4$; each misses the opposite pair because all indices are good. If some $y\in P_1\cup P_2\cup P_3\cup P_4$ (say $y\in P_1$) sees both $w_{12}$ and $w_{34}$, then $K'=\{y,v_2,v_3,v_4\}$ lies in $O$ ($y\ne v_1$ since $y$ sees $w_{34}$), all its edges are red ($yv_2$ via $w_{12}$, and $yv_3,yv_4$ via $w_{34}$), and $w_{34}$ witnesses $v_2$ as bad, contradicting $b=0$. Therefore the misses of $w_{12}$ and $w_{34}$ outside $Q$ cover $\bigcup_{i=1}^4 P_i$, yielding $\sum_{i=1}^4 p_i < 2(4-a) < 8$, again contradicting~\eqref{eq:sum-pi}.
+\end{proof}
+
+\section{A large triangle-free set complete to \texorpdfstring{$Q$}{Q}}\label{sec:tfset}
+
+Call a vertex $x\in O$ \emph{complete} if $Z_x=Q$, and \emph{partial} otherwise. Partial vertices exist because an exterior $4$-clique cannot be complete to $Q$ (otherwise adding any vertex of $Q$ forms a $K_5$). For any partial vertex $x$, pick a missing vertex $q\in Q\setminus Z_x$. By maximality of $G$, adding the edge $xq$ creates a $K_5$; removing $q$ leaves an exterior $4$-clique containing $x$ in which $q$ sees the other three vertices and misses $x$. Those three edges away from $x$ are therefore all red. By Proposition~\ref{prop:red-k4-free}, at least one edge $xy$ of this clique is blue, so $Z_x\cap Z_y=\varnothing$. Setting
+\[
+  z = \min_{x\in O} t_x,
+\]
+it follows that
+\begin{equation}\label{eq:z-bound}
+  0 < z \le \frac{a}{2}
+  \qquad\text{and}\qquad
+  t_x \le a - z \quad\text{for every partial } x\in O.
+\end{equation}
+
+Conversely, for any red edge $uv$ in $G[O]$ with common neighbour $q\in Z_u\cap Z_v$, the set $C(\{u,v\})\cap N(q)$ is independent (weight at most $a$) and $q$ misses weight less than $4-a$ in $O$. Hence $|C(\{u,v\})\cap O|<4$. Inclusion--exclusion in $O$ (of weight $12-a$) gives $|C(\{u,v\})\cap O|>(8-t_u)+(8-t_v)-(12-a)=4+a-t_u-t_v$, so
+\begin{equation}\label{eq:red-sum}
+  t_u + t_v > a \qquad\text{for every red edge } uv\text{ in } G[O].
+\end{equation}
+
+Choose $x\in O$ attaining $t_x=z$, and let $F_x$ and $M_x$ be its red and blue neighbourhoods in $O$, respectively. Since $(Q\cup M_x,Z_x)$ is eligible,~\eqref{eq:contra} gives $|M_x|<4-a-z/3$, and subtracting $z+|M_x|$ from $d(x)>8$ yields
+\[
+  |F_x| > 4 + a - \frac{2z}{3}.
+\]
+By~\eqref{eq:z-bound} and~\eqref{eq:red-sum}, every vertex of $F_x$ has weight strictly greater than $a-z$ in $Q$, hence is complete. Consequently every vertex of $Q$ (in particular any $q\in Z_x$) sees all of $F_x$, so $F_x$ is triangle-free (as $xq$ is an edge). Moreover $|F_x|>4>a$, so $F_x$ contains an edge, and thus no vertex of $Q$ can be added to $F_x$ without creating a triangle.
+
+Enlarge $F_x$ to an inclusion-maximal triangle-free set $S$ in $G$. Then $S\subseteq O$. Set
+\[
+  s = |S|, \qquad r = 4 + a - s.
+\]
+For every $u\in S$, its neighbourhood inside $S$ is independent (weight at most $a$) and $u$ misses weight less than $4$ in total, so $u$ misses weight strictly less than $4-(s-a)=r$ outside $S$, and its degree $d_S(u)=|N(u)\cap S|$ satisfies $d_S(u)>s-4=a-r$. Since $s\ge |F_x|>4+a-2z/3$ and $a<3$, we obtain
+\begin{equation}\label{eq:sr-bounds}
+  0 < r < \frac{2z}{3} \le \frac{a}{3},
+  \qquad
+  d_S(u) > a - r > \frac{2a}{3}\ \ (u\in S),
+  \qquad
+  6 > s > 4 + \frac{2a}{3} > 2a.
+\end{equation}
+Because every vertex of $S$ misses weight less than $r<z$ outside $S$ (hence in $Q$),~\eqref{eq:z-bound} implies that every vertex of $S$ is complete to $Q$.
+
+\section{A five-cycle gap lemma}\label{sec:gaplemma}
+
+Let $S$ be a finite simple triangle-free graph with positive vertex weights summing to $s$. For $L\subseteq S$, write $d_L(v)=|N_S(v)\cap L|$, and write $d_S(v)=|N_S(v)|$. For an edge $uv$ of $S$, define its \emph{gap}
+\[
+  g(uv) = s - d_S(u) - d_S(v),
+\]
+which equals the weight of vertices in $S$ missing both $u$ and $v$ (since $N_S(u)$ and $N_S(v)$ are disjoint). All neighbourhoods in this section are taken inside $S$.
+
+\begin{lemma}\label{lem:gap}
+Let $S$ be a triangle-free graph with positive vertex weights summing to $s>2a>0$, such that every independent set has weight at most $a$ and every vertex has degree $d_S(v)>2a/3$. Let $U_1,U_2\subseteq S$ satisfy $\ell_1<2a/3$ and $\ell_2<a$, where $\ell_i=s-|U_i|$. Put $A=U_1\cap U_2$ and $D=S\setminus(U_1\cup U_2)$. Suppose $A$ is independent, and suppose there exist real numbers $f_1,f_2$ such that every edge within $U_i$ has gap strictly less than $f_i$ ($i=1,2$). Then
+\begin{equation}\label{eq:gap-concl}
+  |A| - |D| \le \frac{a}{3} + f_1 + f_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $|A|-|D|>a/3+f$, where $f=f_1+f_2$. Since $|A|\le a$ and $|D|\ge 0$, we have $f<2a/3$ and $|A|>a/3+f$. Both $|U_1|>4a/3>a$ and $|U_2|>a$ exceed the independence bound, so each $U_i$ contains an edge, forcing $f_i>s-2a>0$.
+
+Set $B_i=U_i\cap N_S(A)$ and $B=B_1\cup B_2$. Since $A$ is independent and $U_1\cap U_2=A$, the sets $A,B_1,B_2$ are pairwise disjoint. Each $B_i$ is nonempty: otherwise an edge in $U_i$ would miss all of $A$ and have gap at least $|A|>f_i$. Every $b\in B_i$ has a neighbour in $A$, forming an edge inside $U_i$; since $A$ is independent, $b$ misses weight strictly less than $f_i$ in $A$. Consequently any $b_1\in B_1$ and $b_2\in B_2$ miss total weight strictly less than $f_1+f_2=f<|A|$ in $A$, so they share a neighbour in $A$ and are nonadjacent by triangle-freeness.
+
+We next show that $B$ is independent. Suppose $vb$ is an edge within $B_i$, and let $j=3-i$. Pick $t\in B_j$ and choose common neighbours $u\in A$ of $v,t$ and $w\in A$ of $b,t$. In the closed $5$-walk $(v,u,t,w,b,v)$, every neighbour of $v$ in $S$ misses $u$ and $b$ (since $uv,vb\in E(S)$) and misses at least one of $t,w$ (since $tw\in E(S)$). As $ut$ lies in $U_j$ and $wb$ lies in $U_i$, we get
+\[
+  d_S(v) \le g(ut) + g(wb) < f_j + f_i = f < \frac{2a}{3},
+\]
+contradicting $d_S(v)>2a/3$. Thus $B$ is independent.
+
+Now let $X=N_S(A)$ and $Y=N_S(B)$. We claim that $X$ and $Y$ partition $S$. For any $v\in S$, its neighbours outside $A\cup B\cup D$ lie in $U_1\cup U_2$ and miss $A$, so they form an independent set together with $A$ and weigh at most $a-|A|$. Thus
+\begin{equation}\label{eq:dab}
+  d_A(v) + d_B(v) > \frac{2a}{3} - (a-|A|) - |D| = |A| - |D| - \frac{a}{3} > f > 0.
+\end{equation}
+In particular $X\cup Y=S$, since $f>0$ implies $d_A(v)+d_B(v)>0$ for every $v\in S$ by~\eqref{eq:dab}. Suppose $v\in X\cap Y$. Notice two implications: (i) if $v$ sees some $b\in B_i$, then $N_S(v)\cap A\subseteq A\setminus N_S(b)$ gives $d_A(v)<f_i$; (ii) if $v$ sees some $u\in A$ that has a neighbour $b\in B_j$, then $N_S(v)\cap B$ misses both $u$ and $b$ (triangle-freeness and independence of $B$), so $d_B(v)\le g(ub)<f_j$. Since $d_S(u)>2a/3>\ell_1$, every vertex of $A$ has a neighbour in $B_1$. Picking $u\in N_S(v)\cap A$, implication~(ii) gives $d_B(v)<f_1$. If $v$ saw $B_2$, then~(i) would give $d_A(v)<f_2$, contradicting~\eqref{eq:dab}. Thus $v$ misses $B_2$ and must see $B_1$, so~(i) gives $d_A(v)<f_1$. No vertex in $N_S(v)\cap A$ can then see $B_2$, else~(ii) would give $d_B(v)<f_2$ and contradict~\eqref{eq:dab}. Picking any $b_2\in B_2$, it follows that $N_S(v)\cap A\subseteq A\setminus N_S(b_2)$, whence $d_A(v)<f_2$, again contradicting~\eqref{eq:dab}. Hence $X$ and $Y$ partition $S$.
+
+Finally, we exclude edges inside $X$ and inside $Y$. Since $B\subseteq X$ is independent and $X\cap(U_1\cup U_2)=B$, every edge in $X$ has both endpoints in $D$. Since $A\subseteq Y$ and $N_S(A)=X$, no edge in $Y$ meets $A$. If an endpoint $e\in Y\cap U_i$ of an edge $ee'$ in $Y$ had a neighbour $b\in U_i$, then $d_S(e)\ge s-a-g(eb)>s-a-f_i$; since $N_S(e)$ and $N_S(e')$ are disjoint subsets of $S\setminus A$ and $d_S(e')>2a/3$, we would obtain $s-|A|>s-a/3-f_i$, contradicting $|A|>a/3+f$. Thus any endpoint of an edge in $Y$ lying in $U_i$ must be isolated in $S[U_i]$.
+
+There are no isolates in $S[U_1]$ because $d_S(v)>2a/3>\ell_1$. Let $I$ be the set of isolates of $S[U_2]$. Any edge in $U_2$ has gap at least $|I|$, so $|I|<f_2$. Since $A\subseteq U_2$, the set $A\cup I$ is independent, whence $|I\setminus A|\le a-|A|$. Putting $D_*=D\cup(I\setminus A)$, every edge inside either part $X$ or $Y$ has both endpoints in $D_*$, and
+\begin{equation}\label{eq:dstar}
+  |D_*| \le |D| + a - |A| < \frac{2a}{3} - f.
+\end{equation}
+Suppose $v_1v_2$ is an edge inside one part $P\in\{X,Y\}$, and let $J$ be the opposite part. The disjoint neighbourhoods $N_S(v_1),N_S(v_2)$ lie in $D_*\cup(J\setminus D_*)$, where $J\setminus D_*$ is independent. Thus $4a/3<a+|D_*|$, which combined with~\eqref{eq:dstar} forces $f<a/3$. Each $v_i$ sees $U_1$ (as $d_S(v_i)>2a/3>\ell_1$), and at least one of them sees $U_2\setminus I$, since otherwise their disjoint neighbourhoods lie in $(S\setminus U_2)\cup I$ of weight at most $\ell_2+|I|<a+f_2<4a/3$. Relabelling, pick $w_1\in U_1\cap N_S(v_1)$ and $w_2\in(U_2\setminus I)\cap N_S(v_2)$, and choose further neighbours $b_1\in U_1$ of $w_1$ and $b_2\in U_2$ of $w_2$ (possible since $S[U_1]$ has no isolates and $w_2\notin I$). None of $w_1,b_1,w_2,b_2$ belongs to $D_*$: vertices of $U_1$ meeting $I$ lie in $U_1\cap U_2=A$, while $w_2,b_2$ are nonisolated in $S[U_2]$. Hence $w_1,w_2\in J$ and $b_1,b_2\in P$, and none of the four has any neighbour in its own part.
+
+For each $i\in\{1,2\}$, the gap of the edge $w_ib_i$ in $U_i$ contains the disjoint sets $N_S(v_i)\cap P$ (missing $w_i$ by triangle-freeness and $b_i$ by part) and $J\setminus N_S(b_i)$ (missing $w_i$ by part). Since $d_S(b_i)\le a$, this gives
+\[
+  d_P(v_i) + \max(0,|J|-a) \le g(w_ib_i) < f_i.
+\]
+Summing over $i=1,2$ and adding $d_J(v_1)+d_J(v_2)\le |J|$ yields
+\[
+  \frac{4a}{3} < d_S(v_1)+d_S(v_2)
+  < |J| - 2\max(0,|J|-a) + f
+  \le a + f < \frac{4a}{3},
+\]
+a contradiction (using $t-2\max(0,t-a)\le a$ for all real $t$). Therefore both $X$ and $Y$ are independent, giving $s=|X|+|Y|\le 2a$, contradicting $s>2a$.
+\end{proof}
+
+\section{Edges and triangles outside \texorpdfstring{$S\cup Q$}{S union Q}}\label{sec:outside}
+
+Let $B=O\setminus S$, partitioned into the set $W$ of complete vertices in $B$ and the set $P$ of partial vertices in $B$. For each $i\in B$, put $U_i=N(i)\cap S$, $\ell_i=s-|U_i|$, and
+\[
+  c_i = \begin{cases}
+    a & \text{if } i\in W,\\
+    4 - a + \tfrac{2}{3}t_i & \text{if } i\in P.
+  \end{cases}
+\]
+By inclusion-maximality of $S$, every $U_i$ contains an edge. We claim that every edge $uv$ inside $U_i$ satisfies
+\begin{equation}\label{eq:ui-gap}
+  g(uv) < c_i - \ell_i.
+\end{equation}
+Indeed, $C(\{u,v\})$ avoids $S$ (triangle-freeness), contains $Q$ ($S$ is complete to $Q$), and satisfies $|C(\{u,v\})|>4+g(uv)$ by inclusion--exclusion in $G$ ($d(u)+d(v)>16$ and $|N(u)\cup N(v)|\le 12-g(uv)$). Let $T=C(\{u,v\})\cap B$, so $|T|>4-a+g(uv)$. No vertex $y\in T\cap N(i)$ can see any vertex of $Z_i$, else $\{u,v,i,y\}$ together with that vertex forms a $K_5$. If $i\in W$, then $Z_i=Q$, so $T\cap N(i)=\varnothing$ (as every vertex of $B$ sees $Q$); counting misses of $i$ in $S$ and $B$ yields $\ell_i+|T|<4$, giving~\eqref{eq:ui-gap}. If $i\in P$, then $(Q\cup(T\cap N(i)),Z_i)$ is eligible, so~\eqref{eq:contra} gives $|T\cap N(i)|<4-a-t_i/3$, hence $|T\setminus N(i)|>g(uv)+t_i/3$. Counting misses of $i$ in the disjoint sets $S,Q,B$ gives $\ell_i+(a-t_i)+g(uv)+t_i/3<4$, which rearranges to~\eqref{eq:ui-gap}.
+
+Since every edge gap in $S$ is at least $s-2a=4-a-r$, applying~\eqref{eq:ui-gap} to any edge in $U_i$ and using~\eqref{eq:z-bound} and~\eqref{eq:sr-bounds} gives
+\begin{equation}\label{eq:li-ci}
+  \begin{aligned}
+    i\in W:\quad & \ell_i < 2a - 4 + r < a, \\
+    i\in P:\quad & \ell_i < r + \tfrac{2}{3}t_i < \tfrac{2a}{3},
+      \qquad c_i \le 4 - \tfrac{a}{3} - \tfrac{2z}{3} < 4 - \tfrac{a}{3} - r.
+  \end{aligned}
+\end{equation}
+Here $2a-4+r<a$ holds because $a+r<4a/3<4$.
+
+\begin{proposition}\label{prop:outside-struct}
+No red edge in $G[B]$ meets $P$ (in particular, no edge joins $W$ to $P$, and every edge within $P$ is blue). Moreover, $P$ is triangle-free, and therefore $Q\cup P$ is triangle-free.
+\end{proposition}
+
+\begin{proof}
+Suppose $ph$ is a red edge in $G[B]$ with $p\in P$. Then $U_p\cap U_h$ is independent: an edge in it would form a $K_5$ together with $p,h$ and a vertex of $Z_p\cap Z_h$ (as $S$ is complete to $Q$). Hence $\ell_p+\ell_h\ge s-a=4-r$. If $h\in P$, then~\eqref{eq:li-ci} gives $4-r<4a/3$, so $c_h<4-a/3-r<a$. Thus $c_h\le a$ in all cases. By~\eqref{eq:sr-bounds},~\eqref{eq:ui-gap}, and~\eqref{eq:li-ci}, Lemma~\ref{lem:gap} applies to $U_1=U_p$ and $U_2=U_h$ with $f_1=c_p-\ell_p$ and $f_2=c_h-\ell_h$, giving
+\[
+  s - \ell_p - \ell_h = |U_p\cap U_h| - |S\setminus(U_p\cup U_h)|
+  \le \frac{a}{3} + (c_p-\ell_p) + (c_h-\ell_h).
+\]
+Cancelling $-\ell_p-\ell_h$ yields
+\[
+  4 + \frac{2a}{3} - r = s - \frac{a}{3} \le c_p + c_h < \left(4 - \frac{a}{3} - r\right) + a = 4 + \frac{2a}{3} - r,
+\]
+a contradiction. Thus no red edge in $G[B]$ meets $P$.
+
+Now suppose $p_1,p_2,p_3\in P$ form a triangle. Their $Z$-sets are pairwise disjoint, so $t_{p_1}+t_{p_2}+t_{p_3}\le a$, whence $z\le a/3$ and $r<2z/3\le 2a/9$. Since $s=4+a-r<6$ by~\eqref{eq:ind-caps}, we obtain $4+7a/9<6$, i.e., $a<18/7$. On the other hand, $U_{p_1}\cap U_{p_2}\cap U_{p_3}$ is independent (by $K_5$-freeness), so~\eqref{eq:li-ci} gives
+\[
+  a \ge s - \sum_{j=1}^3 \ell_{p_j}
+  > s - 3r - \frac{2}{3}\sum_{j=1}^3 t_{p_j}
+  \ge (4+a-r) - 3r - \frac{2a}{3}
+  = 4 + \frac{a}{3} - 4r
+  > 4 - \frac{5a}{9},
+\]
+which forces $a>18/7$, a contradiction. Therefore $P$ is triangle-free. Since $Q$ is independent and no edge of $P$ has a common neighbour in $Q$, the union $Q\cup P$ is triangle-free.
+\end{proof}
+
+\section{Weighted collapse and completion of the proof}\label{sec:collapse}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every vertex of $S\cup W$ is complete to the nonempty set $Q$, so $G[S\cup W]$ is $K_4$-free and satisfies $|S\cup W|<9$ by~\eqref{eq:ind-caps}. Form a new simple graph $G^*$ on vertex set $S\cup W\cup\{u\}$, where $u$ is a fresh vertex, by retaining all edges of $G[S\cup W]$ and joining $u$ precisely to every vertex of $S$. Keep the weights of $G$ on $S\cup W$, and assign $u$ the weight
+\[
+  b = 9 - |S\cup W| = a + |P| - 3,
+\]
+using $|S\cup W|+a+|P|=12$. Then $b>0$ (since $|S\cup W|<9$), $b<|P|$ (since $a<3$; in particular $P$ is nonempty), and $|V(G^*)|=9$. Moreover, $G^*$ is $K_4$-free: any $K_4$ not containing $u$ lies in $G[S\cup W]$, while any $K_4$ containing $u$ yields a triangle in $N_{G^*}(u)=S$, both impossible.
+
+Apply Theorem~\ref{thm:rank3} to $G^*$ to obtain an eligible pair $(X,Y)$ in $G^*$ with
+\[
+  3|X| + |Y| \ge \frac{4}{3}\cdot 9 = 12.
+\]
+Swapping $X$ and $Y$ if necessary (which preserves eligibility and can only increase $3|X|+|Y|$), order the pair so that $|X|\ge |Y|$.
+
+If $u\notin X\cup Y$, then $(X,Y)$ is eligible in $G$ with the same weights, contradicting~\eqref{eq:contra}. If $u$ belongs to precisely one side (say $u\in X$ and $u\notin Y$), then $Y\subseteq W$ because $u$ sees all of $S$. Setting $X'=(X\setminus\{u\})\cup P$ yields a nonempty pair $(X',Y)$ that is eligible in $G$ (since $P$ has no edges to $W$ by Proposition~\ref{prop:outside-struct}) and satisfies $|X'|=|X|-b+|P|>|X|$, so $3|X'|+|Y|>12$, contradicting~\eqref{eq:contra}. The case $u\in Y,u\notin X$ is identical.
+
+Therefore $u\in X\cap Y$. Since $u$ sees all of $S$, both $X$ and $Y$ lie in $W\cup\{u\}$. Because $|X|\ge |Y|$, we have $4|X|\ge 3|X|+|Y|\ge 12$, so
+\[
+  3 \le |X| \le 9 - s,
+  \qquad
+  |Y| \ge 12 - 3|X| \ge 3s - 15 > 2a - 3,
+\]
+using $s>4+2a/3$ from~\eqref{eq:sr-bounds}. In $G$, every vertex of $W\cap X$ misses all of $P\cup(W\cap Y)$ (no edge joins $W$ to $P$, and no edge of $G^*$ joins $X$ to $Y$). Since $P$ and $W\cap Y$ are disjoint and $w(u)=b=a+|P|-3$, this missed set has weight
+\[
+  |P| + |W\cap Y| = |P| + |Y| - b = 3 - a + |Y| > a > 2,
+\]
+using~\eqref{eq:sum-pi}. By~\eqref{eq:edge-cap}, no edge can lie inside $W\cap X$ (its two endpoints would miss weight strictly greater than $2$ in common; even if an endpoint also lay in $W\cap Y$, it misses itself and cannot see the other endpoint in $X$). Thus $W\cap X$ is independent.
+
+Finally, consider $Q\cup P\cup(W\cap X)$. These three sets are pairwise disjoint and no edge joins $P$ to $W\cap X$; any triangle in their union would lie in $Q\cup P$ (impossible by Proposition~\ref{prop:outside-struct}) or in the bipartite graph $G[Q\cup(W\cap X)]$ (impossible). Hence $Q\cup P\cup(W\cap X)$ is triangle-free in $G$. Yet its weight is
+\[
+  a + |P| + |W\cap X| = a + |P| + |X| - b = 3 + |X| \ge 6,
+\]
+contradicting~\eqref{eq:ind-caps}. This completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}\label{rem:sharp-and-check}
+In the sharpness family $A_j\vee A_j$ ($j\ge 2$), write $h=3j-1$. Each copy of $A_j$ is triangle-free (three pairwise differences in $\{j,\ldots,2j-1\}$ cannot sum to $0$ modulo $3j-1$, as the three shortest circular arcs would each have length at least $j$ and sum to at least $3j>h$), so $A_j\vee A_j$ is $K_5$-free. For a nonempty set $X$ of $s$ residues in one copy of $A_j$, adding the $j$ consecutive shifts $j,j+1,\ldots,2j-1$ one at a time increases the union by at least $1$ at each step until the whole cycle is covered, so its neighbourhood in that copy has size at least $\min(h,s+j-1)$. Thus any admissible $X$ lies in one copy, satisfies $s\le 2j-1$, and has at least $h+s+j-1=4j-2+s$ neighbours in $A_j\vee A_j$, giving ratio $(4j-2+s)/s\ge 3$ with equality at any interval of $2j-1$ consecutive residues (since $4j-2+(2j-1)=6j-3=3(2j-1)$).
+\end{remark}
+
+\section{Formal Verification in Lean 4}\label{sec:lean}
+
+The complete proof of the natural-number-weighted versions of Theorems~\ref{thm:main} and~\ref{thm:rank3} (from which nonnegative real weights follow by scaling and continuity), the unweighted binding-number bound $\operatorname{bind}(G)\le 3$ and complement bound $M_3(H)\ge \#V(H)$, and the sharpness of balanced complete $4$-partite graphs $K_{m,m,m,m}$ ($m\ge 1$) have been formalized in stock Lean~\texttt{v4.37.1} (\texttt{module} mode, using only the core \texttt{Init} library with no external dependencies, under \texttt{lean/}). All $20$ rotational masks of the $\overline{C_7}$ exclusion and all $3$ red-triangle exclusions are checked directly inside the Lean kernel without native evaluation. The ten modules total $10{,}799$ lines (Table~\ref{tab:lean}).
+
+\begin{table}[ht]
+\centering
+\caption{Structure of the pure-\texttt{Init} Lean~\texttt{v4.37.1} formalization under \texttt{lean/}.}\label{tab:lean}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Module & Lines & Module & Lines \\
+\midrule
+\texttt{BrandtK5/Defs.lean} & $688$ & \texttt{BrandtK5/Rank3.lean} & $1{,}848$ \\
+\texttt{BrandtK5/RW.lean} & $695$ & \texttt{BrandtK5/BadIndices.lean} & $1{,}900$ \\
+\texttt{BrandtK5/Anti7Data.lean} & $824$ & \texttt{BrandtK5/Sharpness.lean} & $124$ \\
+\texttt{BrandtK5/Anti7.lean} & $1{,}308$ & \texttt{BrandtK5/Rank4.lean} & $2{,}110$ \\
+\texttt{BrandtK5/Sun.lean} & $1{,}108$ & \texttt{AuditBrandtK5.lean} & $194$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Compiled with \texttt{-t0 -j2 -DwarningAsError=true}, all $21$ exported theorems depend strictly on the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The audit module \texttt{AuditBrandtK5.lean} unfolds the graph, clique-freeness, binding-number, cross-complete, and sharpness statements directly to Lean primitives via seven audit theorems:
+\begin{itemize}
+  \item \texttt{audit\_brandt\_k5\_unfolded} and \texttt{audit\_brandt\_k5\_M3\_unfolded};
+  \item \texttt{audit\_brandt\_k5\_weighted\_unfolded} and \texttt{audit\_rank3\_weighted\_unfolded};
+  \item \texttt{audit\_tf\_eligible\_pair}, \texttt{audit\_K4Part\_sharp\_unfolded}, and \texttt{audit\_K4\_sharp}.
+\end{itemize}
+Independent verification passed both \texttt{leanchecker -v --fresh AuditBrandtK5} ($36$\,s, exit $0$) and \texttt{nanoda\_bin} ($4{,}531$ declarations checked, zero errors). In addition, the standalone Python standard-library script \texttt{verify/check.py} independently replays all $20$ $\overline{C_7}$ dual masks, all $3$ red-triangle dual cases, the $128$ cycle traces and $223$ four-bad vertex states of Section~\ref{sec:redk4}, the rational scalar identities, and sharpness on $K_{m,m,m,m}$ ($1\le m\le 4$), $C_5\vee C_5$, and $A_3\vee A_3$ in exact rational arithmetic.
+
+\appendix
+\section{Proof of the Weighted \texorpdfstring{$K_4$}{K4}-Free Bound}\label{app:rank3}
+
+All notation in this appendix is local. We work with strictly positive vertex weights, after handling zero total weight and discarding zero-weight vertices exactly as in Section~\ref{sec:setup}.
+
+\subsection{Weighted triangle-free bound}\label{sec:rw}
+
+\begin{lemma}[Maximum-list lemma]\label{lem:list}
+Let $J$ be a maximal triangle-free graph with positive vertex weights summing to $m>0$ and minimum weighted degree $\delta>m/3$. There exists a largest integer $k\ge 1$ admitting a list $v_1,\ldots,v_h$ of $h=3k-1$ vertices of $J$ (repetitions allowed) such that the graph on the $h$ positions (two positions adjacent when their labels are adjacent in $J$) has independence number at most $k$. Call a vertex \emph{full} if it sees $k$ positions, and let $b$ be the total weight of nonfull vertices. Then:
+\begin{enumerate}
+  \item[(i)] $\sum_{i=1}^h d_J(v_i)\le km-b$;
+  \item[(ii)] every full vertex has the same open neighbourhood in $J$ as some label $v_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Any edge yields a valid list for $k=1$. By triangle-freeness every vertex sees an independent set of positions, hence at most $k$ positions. Double counting incidences gives $(3k-1)\delta\le\sum_{i=1}^h d_J(v_i)\le k(m-b)+(k-1)b=km-b$, so $k(3\delta-m)\le\delta$ (which bounds $k$ above since $\delta>m/3$) and~(i) follows.
+
+In a maximal triangle-free graph, any two distinct nonadjacent vertices share a common neighbour. Consequently $N_J(u)\subseteq N_J(v)$ implies $N_J(u)=N_J(v)$: otherwise $u,v$ are nonadjacent (since $uv\in E(J)$ would give $v\in N_J(u)\subseteq N_J(v)$, impossible) and any $w\in N_J(v)\setminus N_J(u)$ satisfies $w\ne u$ (as $u\notin N_J(v)$ while $w\in N_J(v)$) and is nonadjacent to $u$, so a common neighbour of $u,w$ lies in $N_J(u)\subseteq N_J(v)$ and forms a triangle with $v,w$.
+
+We also observe that for any nonempty family $\mathcal{F}$ of maximum independent sets of size $k$ in a finite graph, $\#(\bigcup\mathcal{F})+\#(\bigcap\mathcal{F})\ge 2k$. Induct on $\#\mathcal{F}$: if $U,I$ are the union and intersection of the previous sets and $B$ is added, then $I\cup(B\cap U)$ is independent (as $I$ has no edges to $U$), so $\#I-\#(I\cap B)+k-\#(B\setminus U)\le k$, i.e., $\#(I\setminus B)\le\#(B\setminus U)$.
+
+To prove~(ii), let $v$ be a full vertex that is not a label, and let $D$ be the set of $2k-1$ positions missed by $v$. For any $x\ne v$ nonadjacent to $v$, pick a common neighbour $y$ of $v,x$ and append positions labelled $v,x,y$ to the list. By maximality of $k$, the resulting $3k+2$ positions contain an independent set of size $k+2$. At most $k$ of its positions belong to the old list, and $y$ sees both $v$ and $x$, so it must contain both new positions $v,x$ together with an independent $k$-set of old positions in $D$ avoiding $N_J(x)$. Taking $x=v_i$ for any $i\in D$, the resulting $k$-set must contain $i$ (else adding $i$ gives $k+1$ independent positions in the old list). Hence the family of independent $k$-sets in $D$ covers $D$, so by the union--intersection inequality some position $j\in D$ with label $u=v_j$ belongs to every independent $k$-set in $D$. If some $x\in N_J(u)\setminus N_J(v)$ existed, then $x\ne v$ (as $uv\notin E(J)$), and the same extension produces an independent $k$-set in $D$ avoiding $j$, a contradiction. Therefore $N_J(u)\subseteq N_J(v)$, so $N_J(u)=N_J(v)$.
+\end{proof}
+
+\begin{lemma}[Weighted Robertshaw--Woodall bound]\label{lem:tf-bound}
+Every finite nonempty simple triangle-free graph $T$ with positive vertex weights summing to $m>0$ admits a nonempty independent set $Y$ with $3|N_T(Y)|\le m+|Y|$. In particular, taking $X=V(T)\setminus N_T(Y)\supseteq Y$ gives an eligible pair $(X,Y)$ with $3|X|+|Y|\ge 2m$.
+\end{lemma}
+
+\begin{proof}
+If some vertex $y$ satisfies $d_T(y)\le m/3$, take $Y=\{y\}$. Otherwise $\delta(T)>m/3$. Extend $T$ on the same vertex set to a maximal triangle-free graph $J$ (so $\delta(J)>m/3$) and apply Lemma~\ref{lem:list}. For each position $i\in\{1,\ldots,h\}$, let $T_i=\{w\in V(J):N_J(w)=N_J(v_i)\}$. Each $T_i$ is nonempty ($v_i\in T_i$) and independent with $|N_J(T_i)|=d_J(v_i)$, and by Lemma~\ref{lem:list}(ii) the $T_i$ cover all full vertices. Using Lemma~\ref{lem:list}(i) and $3k=h+1$,
+\[
+  \sum_{i=1}^h \bigl(3d_J(v_i)-m\bigr)
+  \le 3(km-b) - (3k-1)m
+  = m - 3b \le m - b \le \sum_{i=1}^h |T_i|.
+\]
+Hence some $Y=T_i$ satisfies $3|N_J(Y)|\le m+|Y|$, and removing the added edges only decreases $|N_T(Y)|$.
+\end{proof}
+
+\subsection{Setup and two finite exclusions}\label{sec:rank3-fin}
+
+To prove Theorem~\ref{thm:rank3}, discard zero-weight vertices, scale positive weights to total weight $9$, and suppose towards a contradiction that every eligible pair $(X,Y)$ in the $K_4$-free graph $G$ satisfies
+\begin{equation}\label{eq:r3-contra}
+  3|X| + |Y| < 12.
+\end{equation}
+Then every vertex misses weight strictly less than $4$ (degree $d(v)>5$), the maximum weight $a$ of an independent set $Q$ satisfies $a<3$, and every triangle-free subset has weight strictly less than $6$ by Lemma~\ref{lem:tf-bound}. For every edge $xy\in E(G)$, the common neighbourhood $P_{xy}=N(x)\cap N(y)$ is independent, and inclusion--exclusion yields
+\begin{equation}\label{eq:r3-edge}
+  a \ge |P_{xy}| > 1 + |V(G)\setminus(N(x)\cup N(y))|.
+\end{equation}
+Notice that~\eqref{eq:r3-contra} holds automatically once it holds for all eligible pairs with $Y$ independent: the bounds $d(v)>5$, $a<3$, and~\eqref{eq:r3-edge} each use only independent $Y$, and if $(X,Y)$ is eligible with an edge $uv$ inside $Y$, then $X\subseteq V(G)\setminus(N(u)\cup N(v))$ gives $|X|<a-1<2$ by~\eqref{eq:r3-edge} while choosing any $x\in X$ gives $Y\subseteq V(G)\setminus N(x)$ and $|Y|<4$, whence $3|X|+|Y|<10<12$.
+
+Each finite exclusion below uses nonnegative variables (type weights $w_L$, and auxiliary variables $t_{i,L}$ in the first exclusion) subject to linear inequalities $r\cdot\xi<12$ (strict) or $r\cdot\xi\le 0$ (weak). A certificate supplies nonnegative rational multipliers summing to a linear combination that dominates the total-weight functional ($1$ on each type weight, $0$ on each auxiliary variable) with combined right-hand side strictly positive and at most $9$. Since positivity forces at least one strict inequality to carry a positive multiplier, this yields the contradiction $9<9$. Both certificates are verified in exact rational arithmetic by the accompanying standard-library script \texttt{verify/check.py} from \texttt{verify/anti7\_dual.json} and \texttt{verify/sun\_dual.json}.
+
+\begin{lemma}\label{lem:no-anti7}
+Under~\eqref{eq:r3-contra}, $G$ contains no induced $\overline{C_7}$ and admits no edge-preserving map from $\overline{C_7}$ into $G$.
+\end{lemma}
+
+\begin{proof}
+First observe that any edge-preserving map from $\overline{C_7}$ (vertices $\mathbb{Z}/7\mathbb{Z}$, edges at differences $\{2,3,4,5\}$) into a simple $K_4$-free graph is injective and induced: non-consecutive labels are adjacent (so cannot collide); identifying $i,i+1$ would make their image adjacent to the triangle $\{i+2,i+4,i+6\}$; and an extra edge $i(i+1)$ would form a $K_4$ with $i+3,i+5$.
+
+Suppose $\{0,\ldots,6\}$ induces $\overline{C_7}$ in $G$. Partition $V(G)$ by trace $L=N(v)\cap\{0,\ldots,6\}$; by $K_4$-freeness only the $71$ triangle-free traces occur. Write $L\sim P$ if $L\cap P$ contains an edge of $\overline{C_7}$ (forbidding edges between vertices of traces $L$ and $P$). Let $A_i=N_{\overline{C_7}}(i)$ and $B_i=i+\{0,1,3,4\}\pmod{7}$ ($0\le i\le 6$). All $A_i$ occur (witnessed by label $i$), and every $A_i,B_i$ is maximal triangle-free and contains an anchor edge. Record the active indices $i$ with $w_{B_i}>0$ as a $7$-bit mask; cyclic rotation yields $20$ representative masks. Delete absent $B_i$, and for each active $i$ choose a vertex $z_i$ of trace $B_i$ and let $t_{i,L}$ be the weight of its neighbours of trace $L$ (omitting forced zeros where $L\sim B_i$). The following inequalities hold:
+\begin{enumerate}
+  \item $3\sum_{L\not\ni i} w_L < 12$ for each $i\in\{0,\ldots,6\}$ (from $V\setminus N(i),\{i\}$);
+  \item $3\sum_{L\sim P} w_L + w_P < 12$ for each $P=A_i$ and each active $P=B_i$ (as $P\sim P$);
+  \item $3\sum_L(w_L-t_{i,L})<12$ for each active $i$ (from $V\setminus N(z_i),\{z_i\}$), and for each $k\in B_i$, putting $P=A_k$,
+  \[
+    3\sum_{L\sim P} w_L
+    + 3\sum_{\substack{L\not\sim P\\ L\cap P\cap B_i\ne\varnothing}} t_{i,L}
+    + t_{i,P} < 12
+  \]
+  (second side is $N(z_i)\cap W_P$, which contains $k$ and is nonempty; vertices of the second sum share with it an edge from $z_i$ to a label in $L\cap P\cap B_i$, forbidding cross-edges by $K_4$-freeness);
+  \item $t_{i,L}-w_L\le 0$ for every auxiliary variable.
+\end{enumerate}
+In all $20$ representative cases, \texttt{anti7\_dual.json} provides nonnegative rational multipliers giving combined right-hand side at most $9$ (and strictly positive), contradicting~\eqref{eq:r3-contra}.
+\end{proof}
+
+Fix a maximum-weight independent set $Q$ of weight $a$ in $G$, set $O=V(G)\setminus Q$, and colour an edge of $G[O]$ \emph{red} if its endpoints share a neighbour in $Q$ and \emph{blue} otherwise. Let $R$ be the red graph on $O$.
+
+\begin{lemma}\label{lem:no-red-tri}
+Under~\eqref{eq:r3-contra}, the red graph $R$ on $O$ is triangle-free.
+\end{lemma}
+
+\begin{proof}
+Suppose $\{0,1,2\}\subseteq O$ is a red triangle. For each $i\in\{0,1,2\}$, pick a witness $i+3\in Q$ seeing $\{0,1,2\}\setminus\{i\}$. By $K_4$-freeness the witnesses miss their respective $i$ and are distinct, forming an independent set $W=\{3,4,5\}$. Thus the induced subgraph on $\{0,\ldots,5\}$ is determined uniquely.
+
+Index columns by pairs $(L,q)$ where $L$ is one of the $44$ triangle-free traces on $\{0,\ldots,5\}$ and $q=\mathbf{1}_Q$, excluding $q=1$ with $L\cap W\ne\varnothing$. Let $A_i$ be the trace of label $i$ and let $B_i=W\cup\{i\}$ ($i=0,1,2$); each $A_i$ ($i\le 2$) and $B_i$ is maximal triangle-free and contains an anchor edge, and none of the $B_i$ coincides with any $A_k$. Under simultaneous permutation of $\{0,1,2\}$ and $\{3,4,5\}$, the number of occurring $B_i$ falls into one of three cases (Table~\ref{tab:sun}).
+
+\begin{table}[ht]
+\centering
+\caption{Exact dual costs excluding a red triangle (\texttt{sun\_dual.json}).}\label{tab:sun}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Occurring $B_i$ & Deleted traces & Witness traces used & Columns & Dual cost \\
+\midrule
+None & $B_0,B_1,B_2$ & None & $48$ & $35/4$ \\
+Exactly one & $B_1,B_2$ & $B_0$ & $49$ & $276/31$ \\
+At least two & None & $B_0,B_1$ & $51$ & $116/13$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For any $P$ among $A_0,\ldots,A_5$ or the witness traces used in the given case, let $Y_P$ consist of all vertices whose trace contains $P$, and let $X_P$ consist of all vertices whose trace $L$ satisfies either that $L\cap P$ contains an anchor edge, or that adjoining two adjacent vertices with traces $P,L$ creates an induced $\overline{C_7}$ on some seven of the eight vertices. No edge joins $X_P$ to $Y_P$: such an edge yields an edge-preserving map of the extended anchor into $G$ (even under coincidences or extra adjacencies), giving a $K_4$ or contradicting Lemma~\ref{lem:no-anti7}. The following valid rows hold (with $q$ representing $a$):
+\begin{itemize}
+  \item $3|V(G)\setminus N(i)|<12$ for each $i\in\{0,\ldots,5\}$;
+  \item $|P_{ij}|-a\le 0$ for each anchor edge $ij$;
+  \item $3|Q\cup P_{ij}|+|Q\cap P_{ij}|<12$ for each triangle edge $ij\subseteq\{0,1,2\}$ (both sets are independent and their intersection contains a witness);
+  \item $3|X_P|+|Y_P|<12$ for each available $P$ ($Y_P$ is nonempty, and every $A_i$ ($0\le i\le 5$) and $B_i$ ($0\le i\le 2$) contains an anchor edge, so $Y_P\subseteq X_P$ and $X_P$ is nonempty as well);
+  \item $3(|X_P\cup N(j)|-a)<12$ for each used witness trace $P=B_i$ and each $j\in P$: picking $z$ of trace $P$, it misses $X_P$, and $N(z)\cap N(j)$ is independent (as $zj$ is an edge), so $|X_P\cup N(j)|\le |V(G)\setminus N(z)|+|N(z)\cap N(j)|<4+a$.
+\end{itemize}
+In all three cases, \texttt{sun\_dual.json} certifies a dual cost strictly below $9$, contradicting~\eqref{eq:r3-contra}. The $\overline{C_7}$ exclusion clause (via Lemma~\ref{lem:no-anti7}) is genuinely load-bearing in the second and third cases: for one occurring $B_i$ it places $\{1,3,4\}$ and $\{2,3,5\}$ in $X_{B_0}$, and for two or more it places $B_i\in X_{B_j}$ ($i\ne j$), $\{2,3,5\}\in X_{B_0}$, and $\{2,4,5\}\in X_{B_1}$.
+\end{proof}
+
+\subsection{Exterior red graph and completion of \texorpdfstring{Theorem~\ref{thm:rank3}}{Theorem 1.2}}\label{sec:rank3-end}
+
+Write $m=|O|=9-a$, $Z_x=N(x)\cap Q$, $t_x=|Z_x|$, and $t=\min_{x\in O}t_x$. Since $m>6$, Lemma~\ref{lem:tf-bound} supplies a triangle in $G[O]$, which must contain a blue edge by Lemma~\ref{lem:no-red-tri}. Disjointness of $Z$-sets on a blue edge gives $t\le a/2$. For any $x\in O$, pick $q\in Z_x$; both $x$ and $q$ miss $Q\setminus Z_x$, so~\eqref{eq:r3-edge} yields $a>1+a-t_x$, hence $t>1$ and $2<a<3$. Let $D_x=N_R(x)$ and let $B_x$ be the blue neighbourhood of $x$ in $O$. From the eligible pair $(Q\cup B_x,Z_x)$ we obtain $|B_x|<4-a-t_x/3$, and subtracting $t_x+|B_x|$ from $d(x)>5$ yields
+\begin{equation}\label{eq:r3-dx}
+  |D_x| > 1 + a - \frac{2}{3}t_x,
+  \qquad
+  |D_x| + |D_y| > 2 + \frac{4}{3}a
+  \quad\text{for every blue edge } xy.
+\end{equation}
+
+\emph{Case 1: $R$ is bipartite.} Let $O=A\cup B$ be a bipartition of $R$. Since $m=9-a>2a$, one part, say $A$, contains an edge $xy$ of $G$, necessarily blue. Its red neighbourhoods $D_x,D_y$ lie in $B$ and have independent intersection $D_x\cap D_y\subseteq P_{xy}$, so~\eqref{eq:r3-dx} gives $|B|>2+4a/3-a=2+a/3>a$. Pick a blue edge $uv$ in $B$. In the $2\times 2$ bipartite intersection graph between $\{Z_x,Z_y\}$ and $\{Z_u,Z_v\}$, no set is isolated (else three pairwise disjoint subsets of $Q$ each weigh more than $1$, contradicting $a<3$), so it contains a perfect matching. Relabelling if needed, choose $q\in Z_x\cap Z_u$ and $r\in Z_y\cap Z_v$. For any $w\in Q$, its neighbours in $A$ (and in $B$) are independent in $G$, since any internal edge would be red. Thus $N(q)\cap N(r)\cap A$ misses both $x,y$, and $N(q)\cap N(r)\cap B$ misses both $u,v$. Applying~\eqref{eq:r3-edge} to $xy$ and $uv$ gives $|N(q)\cap N(r)|<2a-2$. Yet both neighbourhoods lie in $O$ and weigh more than $5$, so $|N(q)\cap N(r)|>10-m=1+a$, contradicting $a<3$.
+
+\emph{Case 2: $R$ is nonbipartite.} Call $x\in O$ \emph{low} if it is incident to a blue edge, and \emph{high} otherwise; let $\ell$ be the total weight of low vertices. Every low vertex satisfies $t_x\le a-t$, and every vertex in $Q$ misses weight less than $4-a$ in $O$. Counting non-edges between $Q$ and $O$ yields
+\begin{equation}\label{eq:r3-ell}
+  \ell t < a(4-a) \le 4,
+  \qquad\text{hence}\qquad
+  \ell < 4.
+\end{equation}
+Set $D=5-a$. High vertices have $|D_x|=d(x)-t_x>D$, and low vertices satisfy $t_x\le a-t<a-1$, so~\eqref{eq:r3-dx} gives $|D_x|>(5+a)/3$. Both lower bounds exceed $m/3=3-a/3$.
+
+Extend $R$ on $O$ to a maximal triangle-free graph $J$ (still nonbipartite, with $\delta(J)>m/3$). A shortest odd cycle $C$ in $J$ is chordless, and every vertex outside $C$ sees at most two vertices of $C$: with three or more neighbours, the successive arcs along $C$ have length at least $2$ (by triangle-freeness) and sum to an odd length $g$, so some odd arc has length at most $g-4$, creating a shorter odd cycle through the outside vertex. Hence $g\cdot(m/3)<\sum_{v\in C}d_J(v)=\sum_{z\in O}w(z)\#(N_J(z)\cap C)\le 2m$, forcing $g=5$. Thus $C$ is an induced $C_5$ in $J$, so the maximum-list parameter of Lemma~\ref{lem:list} applied to $J$ satisfies $k\ge 2$ and $h=3k-1\ge 5$.
+
+Write $N'=N_J$, $d_i=d_J(v_i)$, and let $Y_i$ be the set of high vertices in the neighbourhood class $T_i$ of $v_i$. Every exterior $G$-edge at a high vertex lies in $J$, so whenever $Y_i\ne\varnothing$, the pair $(O\setminus N'(v_i),Y_i)$ is eligible in $G$ (with $Y_i\subseteq O\setminus N'(v_i)$), giving
+\begin{equation}\label{eq:r3-yi}
+  |Y_i| < 3(d_i - D),
+\end{equation}
+and in particular $Y_i$ is independent in $G$.
+
+\emph{Subcase 2a: $2<a<5/2$.} Here $(5+a)/3<D$, so every vertex of $O$ (high or low) satisfies $|D_x|>(5+a)/3$. Let $p$ count the positions $i\in\{1,\ldots,h\}$ with $Y_i\ne\varnothing$. For an empty $Y_i$, we therefore still have $3(d_i-D)>(5+a)-3(5-a)=4a-10$. Summing over all $h$ positions using Lemma~\ref{lem:list}(i)--(ii), $3k=h+1$, and $3D-m=6-2a$ yields
+\[
+  m - \ell - b \le \sum_{i=1}^h |Y_i|
+  \le 3(km - b - hD) + (h-p)(10-4a),
+\]
+which simplifies to
+\[
+  \ell \ge h(2a-4) + p(10-4a) + 2b.
+\]
+If $p\ge 2$, then $h\ge 5$ gives $\ell\ge 5(2a-4)+2(10-4a)=2a>4$, contradicting~\eqref{eq:r3-ell}. If $p=0$, all high vertices are nonfull, so $b\ge m-\ell>5-a>2$, giving $\ell>4$. If $p=1$, all full high vertices lie in one independent set, so $b\ge m-\ell-a>5-2a$, whereas $\ell<4$ and $h\ge 5$ give $2b<4-(10a-20)-(10-4a)=14-6a$, i.e., $b<7-3a<5-2a$, a contradiction.
+
+\emph{Subcase 2b: $5/2\le a\le 23/9$.} Now $(5+a)/3\ge D$, so $d_i>D$ for every $i$, and~\eqref{eq:r3-yi} holds with left-hand side $0$ when $Y_i=\varnothing$. Summing gives $\ell\ge h(6-2a)+2b\ge 5(6-46/9)=40/9>4$, contradicting~\eqref{eq:r3-ell}.
+
+\emph{Subcase 2c: $23/9<a<3$.} Apply Lemma~\ref{lem:list} and the averaging step from the proof of Lemma~\ref{lem:tf-bound} directly to the maximal triangle-free graph $J$ (with $\delta(J)>m/3$) to obtain a full neighbourhood class $T=\{v\in O:N'(v)=N'(x)\}$ of a label $x$, of weight $c=|T|$, satisfying $c\ge 3d_J(x)-m$. Then $3(m-d_J(x))+c\ge 2m=18-2a>12$, so by~\eqref{eq:r3-contra} the pair $(O\setminus N'(x),T)$ cannot be eligible in $G$. Thus there is a $G$-edge $xy$ with $x\in T$ and $y\in O\setminus N'(x)$. This edge is absent from $J$, hence blue. In particular $x$ is low, so $d_J(x)\ge |D_x|>(5+a)/3$.
+
+If $N'(x)=N'(y)$, then $N'(x)$ contains $D_x\cup D_y$, whose intersection is independent in $G$. By~\eqref{eq:r3-dx}, $d_J(x)>2+4a/3-a=2+a/3$, whence $c\ge 3d_J(x)-m>2a-3$. Since $J$ is nonbipartite and $N'(x)$ is independent, $O\setminus N'(x)$ contains an edge $uv$ of $J$. Its endpoint neighbourhoods $N'(u),N'(v)$ are disjoint and avoid $T$ (since every vertex of $T$ has neighbourhood $N'(x)$), giving $c<m-2D=a-1$, which contradicts $2a-3<c$ since $a>2$.
+
+If $N'(x)\ne N'(y)$, then maximality of $J$ guarantees a vertex $v\in N'(y)\setminus N'(x)$. The sets $N'(v)$, $N'(y)$, and $T$ are pairwise disjoint subsets of $O$, so $c+d_J(y)<m-D=4$. Yet by~\eqref{eq:r3-dx} and $d_J(x)>(5+a)/3$,
+\[
+  c + d_J(y)
+  \ge \bigl(d_J(x)+d_J(y)\bigr) + 2d_J(x) - m
+  > \left(2+\frac{4a}{3}\right) + \frac{2(5+a)}{3} - (9-a)
+  = 3a - \frac{11}{3} > 4,
+\]
+since $a>23/9$. This final contradiction proves Theorem~\ref{thm:rank3}. \hfill$\square$
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+All mathematical claims and finite dual certificates were independently replayed in exact rational arithmetic and checked by the Lean~\texttt{v4.37.1} kernel, \texttt{leanchecker}, and \texttt{nanoda\_bin}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Brandt2001}
+S. Brandt,
+\emph{Dense graphs with bounded clique number},
+Habilitation thesis, Freie Universit\"at, Berlin, 2001.
+
+\bibitem{Goddard2018}
+W. Goddard,
+\emph{Binding number, cycles, and cliques},
+in R. Gera, T. W. Haynes, and S. T. Hedetniemi (eds.),
+\emph{Graph Theory: Favorite Conjectures and Open Problems 2},
+Problem Books in Mathematics, Springer, Cham, 2018, pp.~19--25.
+
+\bibitem{KaneMohanty1981}
+V. G. Kane and S. P. Mohanty,
+\emph{Binding number, cycles and complete graphs},
+in S. B. Rao (ed.),
+\emph{Combinatorics and Graph Theory},
+Lecture Notes in Mathematics \textbf{885}, Springer, Berlin, 1981, pp.~290--296.
+
+\bibitem{LinYang2026}
+J. Lin and H. Yang,
+\emph{A sharp bound on the binding number of $K_k$-free graphs and the Brandt conjecture},
+preprint, arXiv:2610.28536v2 [math.CO], 26 October 2026.
+
+\bibitem{LyleGoddard2009}
+J. Lyle and W. Goddard,
+\emph{The binding number of a graph and its cliques},
+Discrete Appl. Math. \textbf{157}(15) (2009), 3336--3340.
+
+\bibitem{RobertshawWoodall2000}
+A. M. Robertshaw and D. R. Woodall,
+\emph{Triangles and neighbourhoods of independent sets in graphs},
+J. Combin. Theory Ser. B \textbf{80} (2000), 122--129.
+
+\bibitem{Shi1985}
+R. Shi,
+\emph{The binding number of a graph and its triangle},
+Acta Math. Appl. Sin. Engl. Ser. \textbf{2}(1) (1985), 79--86.
+
+\bibitem{Woodall1973}
+D. R. Woodall,
+\emph{The binding number of a graph and its Anderson number},
+J. Combin. Theory Ser. B \textbf{15}(3) (1973), 225--255.
+
+\end{thebibliography}
+
+\end{document}

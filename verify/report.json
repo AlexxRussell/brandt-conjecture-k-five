@@ -1,0 +1,67 @@
+{
+  "anti7": {
+    "cases": 20,
+    "max_cost": "9",
+    "traces": 71
+  },
+  "anti7_dual_sha256": "3201a1f4598fbee567432cb8c94d008d44b6111a6a55722b9ae4b95a1a51bf04",
+  "scalars": "PASS",
+  "section2": {
+    "sec21_traces": 128,
+    "sec22_cols": 223,
+    "sec22_min_coeff": 0
+  },
+  "sharpness": [
+    {
+      "bind": "3",
+      "graph": "K_{1,1,1,1}",
+      "m3": 4,
+      "n": 4
+    },
+    {
+      "bind": "3",
+      "graph": "K_{2,2,2,2}",
+      "m3": 8,
+      "n": 8
+    },
+    {
+      "bind": "3",
+      "graph": "K_{3,3,3,3}",
+      "m3": 12,
+      "n": 12
+    },
+    {
+      "bind": "3",
+      "graph": "K_{4,4,4,4}",
+      "m3": 16,
+      "n": 16
+    },
+    {
+      "bind": "3",
+      "graph": "C5_join_C5(A2vA2)",
+      "m3": 10,
+      "n": 10
+    },
+    {
+      "bind": "3",
+      "graph": "A3_join_A3",
+      "m3": 16,
+      "n": 16
+    }
+  ],
+  "sun": {
+    "0": {
+      "cols": 48,
+      "cost": "35/4"
+    },
+    "1": {
+      "cols": 49,
+      "cost": "276/31"
+    },
+    "2": {
+      "cols": 51,
+      "cost": "116/13"
+    }
+  },
+  "sun_dual_sha256": "f9c18c2ed07f6b1d7da31910cc6bd17511ee3287c85ac3994210e527f31c7df7"
+}

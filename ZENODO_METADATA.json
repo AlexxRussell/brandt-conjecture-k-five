@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "title": "The Binding Number of K5-Free Graphs",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-31",
+    "description": "Sharp proof that every finite nonempty simple K5-free graph G satisfies bind(G) <= 3 (and more generally, for any nonnegative real vertex weighting, contains nonempty possibly overlapping sets X, Y with no edge between them and 3|X| + |Y| >= |V(G)|; equivalently, every finite nonempty graph H with alpha(H) <= 4 satisfies M_3(H) >= |V(H)|). Equality is attained by balanced complete 4-partite graphs K_{m,m,m,m} (m >= 1) and joins A_j v A_j (j >= 2) of Andrasfai graphs. This resolves the sole remaining case k = 5 of Brandt's conjecture, completing the classification across all k >= 3. Also proves the sharp weighted K4-free bound 3|X| + |Y| >= (4/3)|V(G)| (M_3(H) >= (4/3)|V(H)| for alpha(H) <= 3). Natural-number-weighted and unweighted theorems, sharpness on K_{m,m,m,m}, and all 20 anti-C7 and 3 red-triangle dual exclusions are verified in pure-Init stock Lean v4.37.1 (module mode) and independently checked by exact Python verification.",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "binding number",
+      "clique-free graphs",
+      "Brandt conjecture",
+      "independence number",
+      "cross-complete pairs"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original verification code and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/brandt-conjecture-k-five/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}
